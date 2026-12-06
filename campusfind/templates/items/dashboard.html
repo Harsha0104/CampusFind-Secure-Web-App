@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CampusFind{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Listings</h1>
+    <p class="lede">Browse campus lost &amp; found posts. Students manage their own listings; admins can manage everything.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('items.create_item') }}">New listing</a>
+</div>
+
+<div class="panel">
+  <form method="get" class="toolbar">
+    <div class="form-row">
+      {{ form.q.label }}
+      {{ form.q(placeholder="Search title, place, details") }}
+    </div>
+    <div class="form-row">
+      {{ form.category.label }}
+      {{ form.category() }}
+    </div>
+    <div class="form-row">
+      {{ form.status.label }}
+      {{ form.status() }}
+    </div>
+    {{ form.submit(class_="btn btn-secondary") }}
+  </form>
+
+  {% if items %}
+    <div class="item-list">
+      {% for item in items %}
+        <a class="item-row" href="{{ url_for('items.item_detail', item_id=item.id) }}">
+          <h3>{{ item.title }}</h3>
+          <p class="snippet">{{ item.description[:140] }}{% if item.description|length > 140 %}…{% endif %}</p>
+          <div class="meta">
+            <span class="badge badge-{{ item.category }}">{{ item.category }}</span>
+            <span class="badge badge-{{ item.status }}">{{ item.status }}</span>
+            <span>{{ item.location }}</span>
+            <span>by {{ item.owner.username }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">No listings match your filters yet. Try clearing search or create a new post.</div>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2 class="page-title" style="font-size:1.5rem;">Your listings</h2>
+  {% if mine %}
+    <div class="item-list">
+      {% for item in mine %}
+        <a class="item-row" href="{{ url_for('items.item_detail', item_id=item.id) }}">
+          <h3>{{ item.title }}</h3>
+          <div class="meta">
+            <span class="badge badge-{{ item.category }}">{{ item.category }}</span>
+            <span class="badge badge-{{ item.status }}">{{ item.status }}</span>
+            <span>{{ item.location }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">You have not posted anything yet. <a href="{{ url_for('items.create_item') }}">Create your first listing</a>.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}CampusFind · Lost & Found{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block main_class %}shell shell-home{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="home-hero__bg" aria-hidden="true">
+    <div class="home-hero__glow home-hero__glow--one"></div>
+    <div class="home-hero__glow home-hero__glow--two"></div>
+    <div class="home-hero__grid"></div>
+  </div>
+
+  <div class="home-hero__copy">
+    <p class="home-brand">Campus<span>Find</span></p>
+    <h1>Lost on campus. Found by someone who cares.</h1>
+    <p class="home-lede">A secure lost-and-found board for students and campus staff — post items, claim returns, and keep every listing under clear role control.</p>
+    <div class="cta-row">
+      <a class="btn btn-accent" href="{{ url_for('auth.register') }}">Join CampusFind</a>
+      <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

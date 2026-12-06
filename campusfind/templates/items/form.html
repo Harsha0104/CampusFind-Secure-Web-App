@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'create' %}New listing{% else %}Edit listing{% endif %} · CampusFind{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:720px;">
+  <h1 class="page-title">{% if mode == 'create' %}New listing{% else %}Edit listing{% endif %}</h1>
+  <p class="lede">Describe the item clearly so others can recognize it. Inputs are validated server-side.</p>
+  <form method="post" class="form-grid" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-row">
+      {{ form.title.label }}
+      {{ form.title() }}
+      {% if form.title.errors %}<ul class="error-list">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.description.label }}
+      {{ form.description() }}
+      {% if form.description.errors %}<ul class="error-list">{% for e in form.description.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.category.label }}
+      {{ form.category() }}
+    </div>
+    <div class="form-row">
+      {{ form.location.label }}
+      {{ form.location(placeholder="Library lobby, Building A, …") }}
+      {% if form.location.errors %}<ul class="error-list">{% for e in form.location.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% if mode == 'edit' or current_user.is_admin %}
+      <div class="form-row">
+        {{ form.status.label }}
+        {{ form.status() }}
+      </div>
+    {% else %}
+      <p class="muted">New listings start as <strong>open</strong>. You can change status when editing later.</p>
+    {% endif %}
+    <div class="actions">
+      {{ form.submit(class_="btn btn-primary") }}
+      <a class="btn btn-secondary" href="{{ url_for('items.dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

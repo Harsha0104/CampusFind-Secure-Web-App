@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in · CampusFind{% endblock %}
+{% block content %}
+<div class="auth-wrap panel">
+  <h1 class="page-title">Sign in</h1>
+  <p class="lede">Use your CampusFind username or email.</p>
+  <form method="post" class="form-grid" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-row">
+      {{ form.username.label }}
+      {{ form.username(autocomplete="username") }}
+      {% if form.username.errors %}<ul class="error-list">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.password.label }}
+      {{ form.password(autocomplete="current-password") }}
+      {% if form.password.errors %}<ul class="error-list">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+  <p class="muted" style="margin-top:1rem;">No account yet? <a href="{{ url_for('auth.register') }}">Register</a></p>
+</div>
+{% endblock %}

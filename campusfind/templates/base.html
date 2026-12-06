@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusFind{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=home3">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site-header {% if self.body_class() == 'page-home' %}site-header--home{% endif %}">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="{{ url_for('main.index') }}">Campus<span>Find</span></a>
+      <div class="nav-links">
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('items.dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('items.create_item') }}">New listing</a>
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('admin.panel') }}">Admin</a>
+          {% endif %}
+          <span class="user-chip">
+            {{ current_user.username }}
+            <span class="badge badge-{{ current_user.role }}">{{ current_user.role }}</span>
+          </span>
+          <form action="{{ url_for('auth.logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-secondary btn-small" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="nav-cta" href="{{ url_for('auth.register') }}">Join</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="{% block main_class %}shell{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

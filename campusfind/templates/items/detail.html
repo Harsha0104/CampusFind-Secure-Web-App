@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · CampusFind{% endblock %}
+{% block content %}
+<div class="panel detail-block">
+  <div class="detail-hero">
+    <div class="meta">
+      <span class="badge badge-{{ item.category }}">{{ item.category }}</span>
+      <span class="badge badge-{{ item.status }}">{{ item.status }}</span>
+    </div>
+    <h1 class="page-title">{{ item.title }}</h1>
+    <p class="lede" style="margin:0;">{{ item.location }} · posted by {{ item.owner.username }}</p>
+  </div>
+  <p>{{ item.description }}</p>
+  <p class="muted">Created {{ item.created_at.strftime('%Y-%m-%d %H:%M') }} UTC
+    {% if item.updated_at %} · updated {{ item.updated_at.strftime('%Y-%m-%d %H:%M') }} UTC{% endif %}
+  </p>
+
+  {% if can_manage %}
+    <div class="actions">
+      <a class="btn btn-secondary" href="{{ url_for('items.edit_item', item_id=item.id) }}">Edit</a>
+      <form action="{{ url_for('items.delete_item', item_id=item.id) }}" method="post" data-confirm="Delete this listing?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-danger" type="submit">Delete</button>
+      </form>
+      <a class="btn btn-secondary" href="{{ url_for('items.dashboard') }}">Back to listings</a>
+    </div>
+  {% else %}
+    <div class="actions">
+      <a class="btn btn-secondary" href="{{ url_for('items.dashboard') }}">Back to listings</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

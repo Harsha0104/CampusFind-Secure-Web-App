@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register · CampusFind{% endblock %}
+{% block content %}
+<div class="auth-wrap panel">
+  <h1 class="page-title">Join CampusFind</h1>
+  <p class="lede">New accounts are created as students. Admins are provisioned separately.</p>
+  <form method="post" class="form-grid" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-row">
+      {{ form.username.label }}
+      {{ form.username(autocomplete="username") }}
+      {% if form.username.errors %}<ul class="error-list">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.email.label }}
+      {{ form.email(autocomplete="email") }}
+      {% if form.email.errors %}<ul class="error-list">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.password.label }}
+      {{ form.password(autocomplete="new-password") }}
+      {% if form.password.errors %}<ul class="error-list">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="form-row">
+      {{ form.confirm_password.label }}
+      {{ form.confirm_password(autocomplete="new-password") }}
+      {% if form.confirm_password.errors %}<ul class="error-list">{% for e in form.confirm_password.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+  <p class="muted" style="margin-top:1rem;">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found · CampusFind{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1 class="page-title">404 · Not found</h1>
+  <p class="lede">That page or listing does not exist.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Back home</a>
+</div>
+{% endblock %}
